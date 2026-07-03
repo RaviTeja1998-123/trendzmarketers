@@ -1,0 +1,335 @@
+/* ============================================
+   PRICING EXPERIENCE PAGE — SCOPED STYLES
+   All classes prefixed with .pricing- to avoid conflicts
+   ============================================ */
+
+/* Animated neon border using rotating conic gradient */
+.pricing-card-glow {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pricing-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--pricing-border-angle, 0deg),
+    transparent 40%,
+    rgba(163, 255, 0, 0.4) 50%,
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: pricing-border-rotate 6s linear infinite;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.pricing-card-glow:hover::before {
+  opacity: 1;
+}
+
+@property --pricing-border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes pricing-border-rotate {
+  to {
+    --pricing-border-angle: 360deg;
+  }
+}
+
+/* Static border for non-hovered state */
+.pricing-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  z-index: -1;
+  transition: border-color 0.4s ease;
+}
+
+.pricing-card-glow:hover::after {
+  border-color: rgba(163, 255, 0, 0.3);
+}
+
+/* Most Popular card variant */
+.pricing-card-popular::after {
+  border-color: rgba(163, 255, 0, 0.2);
+}
+
+.pricing-card-popular::before {
+  opacity: 0.4;
+  background: conic-gradient(
+    from var(--pricing-border-angle, 0deg),
+    transparent 30%,
+    rgba(163, 255, 0, 0.6) 50%,
+    transparent 70%
+  );
+}
+
+.pricing-card-popular:hover::before {
+  opacity: 1;
+}
+
+/* Hero glowing Z */
+.pricing-hero-z {
+  font-size: clamp(12rem, 25vw, 28rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(163, 255, 0, 0.3);
+  text-shadow:
+    0 0 60px rgba(163, 255, 0, 0.15),
+    0 0 120px rgba(163, 255, 0, 0.08),
+    0 0 200px rgba(163, 255, 0, 0.04);
+  user-select: none;
+  line-height: 1;
+}
+
+/* Floating icon animations */
+@keyframes pricing-float-1 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-18px) rotate(3deg); }
+  75% { transform: translateY(8px) rotate(-2deg); }
+}
+
+@keyframes pricing-float-2 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-14px) rotate(-4deg); }
+  66% { transform: translateY(10px) rotate(3deg); }
+}
+
+@keyframes pricing-float-3 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+.pricing-float-icon-1 { animation: pricing-float-1 5s ease-in-out infinite; }
+.pricing-float-icon-2 { animation: pricing-float-2 6s ease-in-out infinite; }
+.pricing-float-icon-3 { animation: pricing-float-3 4.5s ease-in-out infinite; }
+.pricing-float-icon-4 { animation: pricing-float-1 7s ease-in-out infinite; }
+.pricing-float-icon-5 { animation: pricing-float-2 5.5s ease-in-out infinite; }
+.pricing-float-icon-6 { animation: pricing-float-3 6.5s ease-in-out infinite; }
+.pricing-float-icon-7 { animation: pricing-float-1 4s ease-in-out infinite; }
+
+/* Badge pulse */
+@keyframes pricing-badge-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(163, 255, 0, 0.3), 0 0 16px rgba(163, 255, 0, 0.15); }
+  50% { box-shadow: 0 0 16px rgba(163, 255, 0, 0.5), 0 0 32px rgba(163, 255, 0, 0.25); }
+}
+
+.pricing-badge-glow {
+  animation: pricing-badge-pulse 2.5s ease-in-out infinite;
+}
+
+/* Price counter tabular nums */
+.pricing-counter {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Timeline horizontal scroll */
+.pricing-timeline-track {
+  display: flex;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 1rem;
+}
+
+.pricing-timeline-track::-webkit-scrollbar {
+  display: none;
+}
+
+.pricing-timeline-step {
+  scroll-snap-align: center;
+  flex: 0 0 280px;
+  min-width: 280px;
+}
+
+@media (min-width: 1024px) {
+  .pricing-timeline-track {
+    overflow-x: visible;
+    flex-wrap: nowrap;
+    justify-content: center;
+  }
+  .pricing-timeline-step {
+    flex: 1;
+    min-width: auto;
+  }
+}
+
+/* FAQ Accordion */
+.pricing-faq-content {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+              opacity 0.3s ease;
+}
+
+/* Table row hover */
+.pricing-table-row {
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.pricing-table-row:hover {
+  background-color: rgba(163, 255, 0, 0.04);
+}
+
+/* Section divider */
+.pricing-section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(163, 255, 0, 0.2) 50%,
+    transparent 100%
+  );
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* Ambient glow orbs */
+.pricing-orb-green {
+  background: radial-gradient(circle, rgba(163, 255, 0, 0.15) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.pricing-orb-purple {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* Card inner glow on hover */
+.pricing-card-inner-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-card-inner-glow::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(163, 255, 0, 0.06) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.pricing-card-inner-glow:hover::before {
+  opacity: 1;
+}
+
+/* Smooth section spacing */
+.pricing-section {
+  padding-top: clamp(4rem, 8vw, 8rem);
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+/* Responsive card grid */
+.pricing-cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .pricing-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricing-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pricing-cards-grid-3 {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .pricing-cards-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pricing-cards-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* CTA button shine sweep */
+@keyframes pricing-btn-shine {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+
+.pricing-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-btn-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: translateX(-100%) skewX(-15deg);
+}
+
+.pricing-btn-shine:hover::after {
+  animation: pricing-btn-shine 0.8s ease forwards;
+}
+
+/* Dot pattern bg */
+.pricing-dot-pattern {
+  background-image: radial-gradient(circle, rgba(163, 255, 0, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Scribble underline effect (CSS-based) */
+.pricing-underline-scribble {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' fill='none'%3E%3Cpath d='M2 8c30-6 60 4 90-2s60-6 90 2' stroke='%23A3FF00' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 12px;
+  padding-bottom: 8px;
+}

@@ -1,0 +1,234 @@
+/* ==========================================================================
+   TrendZ Academy — Premium Internship Experience Styling
+   ========================================================================== */
+
+/* ── Keyframe Animations ───────────────────────────────────────────────── */
+
+@keyframes tza-orbit-1 {
+  0% { transform: rotate(0deg) translateX(120px) rotate(0deg) translateY(0px); }
+  50% { transform: rotate(180deg) translateX(140px) rotate(-180deg) translateY(-15px); }
+  100% { transform: rotate(360deg) translateX(120px) rotate(-360deg) translateY(0px); }
+}
+
+@keyframes tza-orbit-2 {
+  0% { transform: rotate(90deg) translateX(150px) rotate(-90deg) translateY(10px); }
+  50% { transform: rotate(270deg) translateX(130px) rotate(-270deg) translateY(-20px); }
+  100% { transform: rotate(450deg) translateX(150px) rotate(-450deg) translateY(10px); }
+}
+
+@keyframes tza-orbit-3 {
+  0% { transform: rotate(180deg) translateX(160px) rotate(-180deg) translateY(-5px); }
+  50% { transform: rotate(360deg) translateX(180px) rotate(-360deg) translateY(25px); }
+  100% { transform: rotate(540deg) translateX(160px) rotate(-540deg) translateY(-5px); }
+}
+
+@keyframes tza-orbit-4 {
+  0% { transform: rotate(270deg) translateX(140px) rotate(-270deg) translateY(-15px); }
+  50% { transform: rotate(90deg) translateX(160px) rotate(-90deg) translateY(15px); }
+  100% { transform: rotate(270deg) translateX(140px) rotate(-270deg) translateY(-15px); }
+}
+
+@keyframes tza-float-vertical {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1.5deg); }
+}
+
+@keyframes tza-laptop-float {
+  0%, 100% { transform: translateY(0px) rotateX(12deg) rotateY(-10deg); }
+  50% { transform: translateY(-15px) rotateX(15deg) rotateY(-8deg); }
+}
+
+@keyframes tza-shimmer-glow {
+  0% { border-color: rgba(163, 255, 0, 0.2); box-shadow: 0 0 15px rgba(163, 255, 0, 0.05); }
+  50% { border-color: rgba(163, 255, 0, 0.5); box-shadow: 0 0 35px rgba(163, 255, 0, 0.2); }
+  100% { border-color: rgba(163, 255, 0, 0.2); box-shadow: 0 0 15px rgba(163, 255, 0, 0.05); }
+}
+
+@keyframes tza-line-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% -200%; }
+}
+
+@keyframes tza-door-unveil {
+  0% { clip-path: inset(0 50% 0 50%); opacity: 0.2; }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; }
+}
+
+@keyframes tza-pulse-z {
+  0%, 100% { filter: drop-shadow(0 0 10px rgba(163, 255, 0, 0.1)) brightness(1); }
+  50% { filter: drop-shadow(0 0 40px rgba(163, 255, 0, 0.5)) brightness(1.2); }
+}
+
+/* ── Orbiting Positioning ──────────────────────────────────────────────── */
+
+.tza-orbiting-icon-1 { animation: tza-orbit-1 14s linear infinite; }
+.tza-orbiting-icon-2 { animation: tza-orbit-2 18s linear infinite; }
+.tza-orbiting-icon-3 { animation: tza-orbit-3 22s linear infinite; }
+.tza-orbiting-icon-4 { animation: tza-orbit-4 16s linear infinite; }
+.tza-orbiting-icon-5 { animation: tza-orbit-1 20s linear infinite reverse; }
+.tza-orbiting-icon-6 { animation: tza-orbit-2 24s linear infinite reverse; }
+.tza-orbiting-icon-7 { animation: tza-orbit-3 18s linear infinite reverse; }
+.tza-orbiting-icon-8 { animation: tza-orbit-4 21s linear infinite reverse; }
+
+/* ── Laptop Structure ──────────────────────────────────────────────────── */
+
+.tza-laptop-perspective {
+  perspective: 1500px;
+}
+
+.tza-laptop-mockup {
+  transform-style: preserve-3d;
+  animation: tza-laptop-float 6s ease-in-out infinite;
+  transition: all 0.5s ease;
+}
+
+.tza-laptop-mockup:hover {
+  transform: rotateX(8deg) rotateY(-5deg) translateY(-8px) !important;
+}
+
+.tza-laptop-screen {
+  background: #0d0d0d;
+  border: 12px solid #1a1a1a;
+  border-radius: 20px;
+  box-shadow: 
+    0 25px 70px rgba(0,0,0,0.8),
+    0 0 40px rgba(163, 255, 0, 0.08),
+    inset 0 0 15px rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.tza-laptop-keyboard {
+  background: linear-gradient(180deg, #222, #111);
+  border-radius: 0 0 12px 12px;
+  border-top: 2px solid #333;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  transform: rotateX(80deg) translateY(-10px) translateZ(-10px);
+  transform-origin: bottom center;
+}
+
+/* ── Glassmorphism ─────────────────────────────────────────────────────── */
+
+.tza-glass {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.tza-glass:hover {
+  border-color: rgba(163, 255, 0, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tza-glass-active {
+  background: rgba(163, 255, 0, 0.03);
+  border-color: #A3FF00;
+  box-shadow: 0 0 30px rgba(163, 255, 0, 0.12);
+}
+
+/* ── Scroll spy Timeline ───────────────────────────────────────────────── */
+
+.tza-timeline-flow-line {
+  background: linear-gradient(180deg,
+    rgba(163, 255, 0, 0.1) 0%,
+    #A3FF00 50%,
+    rgba(124, 58, 237, 0.6) 100%
+  );
+  background-size: 100% 200%;
+  animation: tza-line-flow 4s linear infinite;
+}
+
+/* ── Certificate Preview & verification ─────────────────────────────────── */
+
+.tza-cert-shadow {
+  box-shadow: 
+    0 40px 100px rgba(0,0,0,0.9),
+    0 0 80px rgba(163, 255, 0, 0.04),
+    inset 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.tza-cert-seal {
+  position: relative;
+  background: radial-gradient(circle, rgba(163, 255, 0, 0.25) 0%, transparent 70%);
+}
+
+.tza-cert-seal::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1.5px dashed rgba(163, 255, 0, 0.6);
+  border-radius: 50%;
+}
+
+.tza-cert-signature {
+  font-family: 'Dancing Script', 'Alex Brush', cursive, sans-serif;
+}
+
+/* ── Onboarding Portal Door ────────────────────────────────────────────── */
+
+.tza-portal-door {
+  position: relative;
+  border-radius: 180px 180px 0 0;
+  background: linear-gradient(180deg, rgba(163, 255, 0, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+  border: 2px solid rgba(163, 255, 0, 0.35);
+  animation: tza-shimmer-glow 4s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.tza-door-reveal {
+  animation: tza-door-unveil 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* ── Interactive Floating Icons Wall ───────────────────────────────────── */
+
+.tza-learn-icon-item {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tza-learn-icon-item:hover {
+  transform: translateY(-8px) scale(1.2);
+  color: #A3FF00 !important;
+  border-color: rgba(163, 255, 0, 0.5) !important;
+  background: rgba(163, 255, 0, 0.08) !important;
+  box-shadow: 0 10px 25px rgba(163, 255, 0, 0.25);
+}
+
+/* ── Admin dashboard styling ───────────────────────────────────────────── */
+
+.tza-admin-header {
+  background: linear-gradient(90deg, rgba(163, 255, 0, 0.1) 0%, rgba(124, 58, 237, 0.05) 100%);
+}
+
+.tza-admin-tab {
+  transition: all 0.2s ease;
+}
+
+.tza-admin-tab.active {
+  border-bottom: 2px solid #A3FF00;
+  color: #A3FF00;
+}
+
+/* ── Pulsing CTA Logo ──────────────────────────────────────────────────── */
+
+.tza-pulse-z-glow {
+  animation: tza-pulse-z 4s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+.tza-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.tza-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.tza-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+.tza-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(163, 255, 0, 0.4);
+}
