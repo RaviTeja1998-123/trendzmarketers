@@ -499,6 +499,8 @@ const BuildWithTrendzPage: React.FC = () => {
 
     const emailSubject = `New Startup Growth Application: ${formData.startupName}`;
     const emailData = {
+      name: formData.founderName,
+      email: formData.email,
       "Founder Name": formData.founderName,
       "Startup Name": formData.startupName,
       "Email": formData.email,

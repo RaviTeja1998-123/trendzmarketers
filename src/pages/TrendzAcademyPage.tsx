@@ -563,6 +563,8 @@ const TrendzAcademyPage: React.FC = () => {
 
     const emailSubject = `New TrendZ Academy Application: ${formData.fullName}`;
     const emailData = {
+      name: formData.fullName,
+      email: formData.email,
       "Application ID": newApp.id,
       "Full Name": formData.fullName,
       "Email Address": formData.email,
