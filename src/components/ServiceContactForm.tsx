@@ -66,7 +66,7 @@ const ServiceContactForm: React.FC<ServiceContactFormProps> = ({ serviceName, se
     };
 
     try {
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_SERVICES || import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_STARTUP;
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_SERVICES || import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_STARTUP || '2ce344ed-fb97-4d63-aca0-f5556be6a12a';
       const response = await sendEmailNotification(accessKey, emailSubject, emailData);
       
       if (response.success) {

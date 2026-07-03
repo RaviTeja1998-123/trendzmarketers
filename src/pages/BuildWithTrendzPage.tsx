@@ -515,7 +515,7 @@ const BuildWithTrendzPage: React.FC = () => {
     };
 
     try {
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_STARTUP;
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_STARTUP || '7897c1f8-ea89-484e-9975-799002c207eb';
       const response = await sendEmailNotification(accessKey, emailSubject, emailData);
       
       if (response.success) {

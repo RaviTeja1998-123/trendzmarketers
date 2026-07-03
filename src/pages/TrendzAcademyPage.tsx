@@ -582,7 +582,7 @@ const TrendzAcademyPage: React.FC = () => {
     };
 
     try {
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_ACADEMY;
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY_ACADEMY || 'dfb5d10c-8525-4a25-9113-cbaa71edb86f';
       const response = await sendEmailNotification(accessKey, emailSubject, emailData);
       
       if (response.success) {
